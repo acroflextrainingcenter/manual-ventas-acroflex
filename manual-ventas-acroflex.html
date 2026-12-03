@@ -286,6 +286,10 @@
         <span class="emoji">🌐</span>
         <div><div>Interesados de la web</div><div class="btn-desc">Dejó sus datos en el formulario de la página — aparece en el panel → Interesados</div></div>
       </button>
+      <button class="btn-situation btn-cat-green" onclick="go('s-anuncio-info')">
+        <span class="emoji">📣</span>
+        <div><div>Responde "info" a un anuncio</div><div class="btn-desc">Llega por Meta Ads sin saber qué curso quiere — hay que preguntarle el objetivo</div></div>
+      </button>
     </div>
 
     <div class="home-category-label" style="background:#eff6ff;border-left:3px solid #3b82f6;color:#1d4ed8;margin-top:8px">🔵 ALUMNOS ACTIVOS</div>
@@ -575,6 +579,24 @@ Viernes 4 de diciembre: split frontal (piernas abiertas a los lados)</div>
 
 
 <!-- ══════════════════════════════
+     ANUNCIO META — "INFO"
+══════════════════════════════ -->
+<div class="screen" id="s-anuncio-info">
+  <div class="content">
+    <button class="back-btn" onclick="go('s-home')">← Volver al inicio</button>
+    <div class="section-title">📣 Responde "info" a un anuncio</div>
+    <div class="divider"></div>
+    <div class="note-box" style="border:2px solid #f59e0b;background:#fffbeb">🎯 <strong>No preguntes por el curso — pregunta por el objetivo.</strong> La persona no sabe la diferencia entre Acroflex y FlexiPower. Con una sola pregunta tú eliges el curso correcto por ellos.</div>
+    <div class="choice-prompt">¿Qué anuncio estaban viendo?</div>
+    <div class="choice-grid">
+      <button class="btn-choice" onclick="startFlow('anuncio-acro-flexi','s-anuncio-info')"><span class="ch-emoji">🤸</span>Acrobacias<br>y flexibilidad</button>
+      <button class="btn-choice" onclick="startFlow('anuncio-teens','s-anuncio-info')"><span class="ch-emoji">🧒</span>Teens<br>(papá o mamá)</button>
+      <button class="btn-choice" onclick="startFlow('anuncio-verano','s-anuncio-info')"><span class="ch-emoji">🌞</span>Verano 2027</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
      INFORMES — ¿QUIÉN ESCRIBE?
 ══════════════════════════════ -->
 <div class="screen" id="s-informes-quien">
@@ -583,6 +605,7 @@ Viernes 4 de diciembre: split frontal (piernas abiertas a los lados)</div>
     <button class="back-btn" onclick="go('s-home')">← Volver al inicio</button>
     <div class="section-title">👋 Pedido de informes</div>
     <div class="divider"></div>
+    <div class="note-box" style="border:2px solid #f59e0b;background:#fffbeb">📣 <strong>¿Viene de un anuncio y solo dijo "info"?</strong> Usa el flujo <a href="#" onclick="go('s-anuncio-info');return false">Responde "info" a un anuncio</a> — primero pregunta el objetivo y luego ofreces el curso correcto.</div>
     <div class="section-subtitle">¿Quién está escribiendo?</div>
     <div class="btn-choice-grid">
       <button class="btn-choice" onclick="go('s-informes-curso-papa')"><span class="ch-emoji">👨‍👩‍👧</span>Papá o Mamá</button>
@@ -2281,6 +2304,143 @@ Una vez realizado el pago o abono, por favor envíanos el comprobante por aquí 
   },
 
   // ══ POWERKICKS — ALUMNO ══
+
+  'anuncio-acro-flexi': {
+    title: '📣 Viene del anuncio — Acrobacias y flexibilidad',
+    badge: 'Lead de Meta Ads',
+    steps: [
+      { num: 1, title: 'Apertura + pregunta de objetivo', type: 'message',
+        msg: `¡Hola [Nombre]! 😊 Qué bueno que nos escribes 💙
+
+Una pregunta rápida para orientarte mejor: ¿qué te gustaría lograr?
+
+🤸 Hacer acrobacias (parada de manos, rueda, mortal...)
+🧘 Mejorar tu flexibilidad (split, patadas altas, movilidad...)` },
+
+      { num: 2, title: 'Según su respuesta → elegir curso', type: 'note',
+        internal: `🔀 Con su respuesta elige el camino:
+
+🤸 <strong>Acrobacias / parada de manos / mortal / flips:</strong>
+→ Es Acroflex Jóvenes y Adultos. Continúa con el paso 3A.
+
+🧘 <strong>Flexibilidad / split / patadas / movilidad:</strong>
+→ Es FlexiPower. Continúa con el paso 3B.
+
+💡 <strong>Ambas / "las dos" / no sabe bien:</strong>
+→ Recomienda empezar con FlexiPower 1 mes como base y luego combinar. Continúa con el paso 3B y agrega la nota del paso al final.
+
+🏃 <strong>"Ponerme en forma" / "bajar de peso" / "quiero estar activo":</strong>
+→ FlexiPower es ideal como inicio. Continúa con el paso 3B.` },
+
+      { num: 3, title: '3A — Presentar Acroflex', type: 'message',
+        internal: `Solo si eligió acrobacias.`,
+        msg: `¡Perfecto! 🤸 Para eso es Acroflex Jóvenes y Adultos — aprenderás desde cero con un coach que te acompaña todo el tiempo, paso a paso y con calentamiento siempre.
+
+📍 Presencial en Jesús María, Lima
+🗓️ Clases de 1 h 25 min · múltiples horarios de mañana, tarde y noche
+
+¿Nunca hiciste acrobacia o ya tienes algo de experiencia? 💙` },
+
+      { num: 4, title: '3B — Presentar FlexiPower', type: 'message',
+        internal: `Solo si eligió flexibilidad (o "las dos" / no sabe).`,
+        msg: `¡Perfecto! 🧘 Para eso es FlexiPower — trabajamos flexibilidad, fuerza y movilidad. Vas a notar cambios desde las primeras semanas si eres constante 💙
+
+📍 Presencial en Jesús María, Lima
+🗓️ Clases de 55 min · mañana, tarde y noche
+
+¿Tienes alguna experiencia en deporte o empezarías desde cero? 💙` },
+
+      { num: 5, title: 'Presentar el diferencial', type: 'message',
+        msg: `Lo que nos diferencia: nunca entrenas solo 💙 Un coach te acompaña, te corrige y te asiste en cada ejercicio. Avanzamos por etapas, a tu ritmo, con técnica — no "al champazo".
+
+La mayoría de nuestros estudiantes empezó exactamente desde donde estás tú ahora 🧡` },
+
+      { num: 6, title: 'Enviar precios', type: 'message',
+        internal: `Ajusta según el curso elegido (Acroflex o FlexiPower). Los precios están en la pantalla de precios del manual.`,
+        msg: `Los paquetes son mensuales:
+
+[PEGAR PRECIOS DEL CURSO ELEGIDO]
+
+📌 Matrícula: S/50 — solo una vez. Si te inscribes hoy: S/25 💙` },
+
+      { num: 7, title: 'Cerrar con pregunta de horario', type: 'message',
+        msg: `¿Qué días y horarios te quedarían mejor? Así te ayudo a elegir el turno ideal 😊` },
+
+      { num: 8, title: 'Objeciones', type: 'objections',
+        options: [
+          { label: '🤔 "No soy flexible / nunca hice esto"',
+            msg: `¡Eso es exactamente el punto de partida perfecto! 😊 No necesitas flexibilidad ni experiencia para empezar — el coach parte desde donde estás tú. La mayoría de nuestros estudiantes empezó igual 💙` },
+          { label: '💸 "Está caro"',
+            msg: `Gracias por decirme eso 😊 Para orientarte mejor — ¿es el momento o el monto lo que te genera duda? 🧡`,
+            internal: `Espera su respuesta. Si es el monto: son coaches que te acompañan 1 a 3 por clase, corrigen en persona, progreso real. Si es el momento: ofrece empezar con 4 clases.` },
+          { label: '🤔 "Lo voy a pensar"',
+            msg: `¡Claro! 😊 ¿Hay alguna duda que pueda resolver ahora para que te sea más fácil decidir? 💙` },
+          { label: '📍 "¿Están en [otro distrito]?"',
+            msg: `Somos presenciales en Jesús María, Lima — Av. Húsares de Junín 374, piso 6 💙 ¿Qué tan lejos quedaría para ti?` },
+        ]
+      },
+
+      { num: 9, title: 'Resumen de inscripción', type: 'template',
+        note: '✏️ Completa los datos entre [ ] antes de enviar.',
+        msg: `¡Perfecto! 🎉 Te confirmo tu inscripción 💙
+
+📋 Tu reserva:
+• Curso: [ACROFLEX JÓVENES Y ADULTOS / FLEXIPOWER]
+• Horario: [HORARIO ELEGIDO]
+• Paquete: [PAQUETE] — S/[PRECIO]
+• Matrícula: S/[25 o 50]
+`,
+        msg2: `💵 Métodos de pago — a nombre de Milagritos Robles
+
+➡️ Yape o Plin: 923 043 284
+💵 Cuenta BCP Soles: 191-045529-4-0028
+💵 CCI: 002-191-10455294002859
+
+💳 Pago con tarjeta: brindanos tu Nombre y Apellido, Celular y Correo Electrónico.
+(Los pagos con tarjeta tienen un 5% de recargo.)
+
+Una vez realizado el pago, por favor envíanos el comprobante por aquí 📲` },
+    ]
+  },
+
+  'anuncio-teens': {
+    title: '📣 Viene del anuncio — Teens',
+    badge: 'Papá o Mamá escribe',
+    steps: [
+      { num: 1, title: 'Apertura + edad del hijo/a', type: 'message',
+        msg: `¡Hola! 😊 Qué bueno que nos escribes por tu hijo/a 💙
+
+¿Cuántos años tiene? Así te cuento exactamente qué curso le va mejor y los horarios disponibles 🤸` },
+
+      { num: 2, title: 'Según la edad → curso', type: 'note',
+        internal: `🔀 Con la edad elige:
+
+• <strong>7 a 13 años:</strong> Acroflex Teens. Sigue el flow normal de Teens (papá/mamá).
+• <strong>4 a 6 años:</strong> Acroflex Kids — Verano 2027. Sigue el flow verano-kids-papa.
+• <strong>14 años o más:</strong> Acroflex Jóvenes y Adultos. Pregunta si escribe el papá/mamá o el alumno/a y sigue el flow correspondiente.` },
+    ]
+  },
+
+  'anuncio-verano': {
+    title: '📣 Viene del anuncio — Verano 2027',
+    badge: 'Lead de Meta Ads',
+    steps: [
+      { num: 1, title: 'Apertura + edad y objetivo', type: 'message',
+        msg: `¡Hola [Nombre]! 😊 Qué bueno que preguntas por el verano en Acroflex 🌞
+
+Para orientarte mejor: ¿qué edad tiene quien va a entrenar y qué le gustaría lograr? 💙` },
+
+      { num: 2, title: 'Según la respuesta → derivar al flow correcto', type: 'note',
+        internal: `🔀 Según edad y objetivo:
+
+• <strong>4–6 años:</strong> → flow verano-kids-papa
+• <strong>7–13 años:</strong> → flow acroflex-teens (papa o alumno)
+• <strong>Desde 14, flexibilidad/split:</strong> → FlexiPower (flow flexi-alumno o flexi-papa)
+• <strong>Desde 14, acrobacias:</strong> → Acroflex J&A (flow acroflex-adultos-alumno o papa)
+• <strong>Desde 9, acrobacia + baile:</strong> → Acrodance (flow verano-acrodance-alumno)
+• <strong>Desde 9, deporte / preparación física:</strong> → Base Atleta (flow verano-base-atleta-alumno)` },
+    ]
+  },
 
   'verano-kids-papa': {
     title: '🧒 Acroflex Kids — Verano 2027',
