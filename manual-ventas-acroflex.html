@@ -362,15 +362,81 @@
     <div class="divider"></div>
     <div class="note-box" style="border:2px solid #a855f7;background:#faf5ff">💜 <strong>¿Preguntan por el workshop, los cursos de verano o clases 1 a 1 con Camila?</strong> Eso es de CGC Method: usa <a href="#" onclick="go('s-cgc-eventos');return false">Workshops, verano y 1 a 1 con Camila</a> y deriva.</div>
     <div class="note-box">💡 <strong>Este es el guion que usa el agente.</strong> Úsalo también cuando escribas tú, para que la persona sienta una sola voz. Reglas: primero lo que pidió · <strong>una sola pregunta</strong> por mensaje · globos cortos (2 líneas, 1 emoji) · nunca preguntes "¿Es para ti o para tu hijo/a?" ni por lesiones · si ignora una pregunta, no la repitas.</div>
+    <div class="step-card" style="border:2px solid #f59e0b">
+      <div class="step-header"><span class="step-num">💎</span><span class="step-title-text">Vender desde el valor (desde el 4-dic): lo que incluye va ANTES del precio</span></div>
+      <div class="note-box" style="margin-top:10px">💡 Ninguna característica se dice suelta: se traduce a lo que la persona va a sentir. Primero el checklist, después el precio con <strong>cuánto sale por clase</strong>, después el video. Si el mensaje queda largo, elige UNA línea, la que conecta con lo que te contó.</div>
+      <div class="msg-box" style="margin-top:10px">
+        <div class="msg-label">✅ Checklist · adultos (Jóvenes y Adultos o FlexiPower)</div>
+        <div class="msg-text" id="msg-val-1">¡Hola! 😊 Tu paquete incluye 👇
+✅ 1 a 3 coaches por clase: te corrigen antes de que te lastimes o agarres un mal hábito
+✅ Calentamiento y progresiones: nunca haces algo para lo que tu cuerpo no está listo
+✅ Clases multinivel: avanzas a tu ritmo, sin compararte con nadie
+✅ Horarios de 6:30 am a la noche: siempre hay un turno que te calza</div>
+        <button class="copy-btn" onclick="copyMsg('msg-val-1',this)">📋 Copiar mensaje</button>
+      </div>
+      <div class="msg-box" style="margin-top:10px">
+        <div class="msg-label">✅ Checklist · papás (Teens o Kids)</div>
+        <div class="msg-text" id="msg-val-2">¡Hola! 😊 El paquete incluye 👇
+✅ Coaches que lo acompañan y corrigen en cada ejercicio
+✅ Colchonetas y progresiones: aprende seguro, paso a paso
+✅ Gana disciplina y confianza, a su ritmo y sin comparaciones
+✅ Turnos en la mañana y en la tarde</div>
+        <button class="copy-btn" onclick="copyMsg('msg-val-2',this)">📋 Copiar mensaje</button>
+      </div>
+      <div class="msg-box" style="margin-top:10px">
+        <div class="msg-label">💰 Precio por clase · Acroflex / Teens</div>
+        <div class="msg-text" id="msg-val-3">Los paquetes van desde S/190 al mes, y el más elegido es el de 8 clases por S/330 (unos S/41 por clase). La matrícula está a S/25 hasta el 15 de diciembre 🎉</div>
+        <button class="copy-btn" onclick="copyMsg('msg-val-3',this)">📋 Copiar mensaje</button>
+      </div>
+      <div class="msg-box" style="margin-top:10px">
+        <div class="msg-label">💰 Precio por clase · FlexiPower</div>
+        <div class="msg-text" id="msg-val-4">FlexiPower va desde S/170 al mes, y el más elegido es el de 8 clases por S/290 (unos S/36 por clase). La matrícula está a S/25 hasta el 15 de diciembre 🎉</div>
+        <button class="copy-btn" onclick="copyMsg('msg-val-4',this)">📋 Copiar mensaje</button>
+      </div>
+      <div class="msg-box" style="margin-top:10px">
+        <div class="msg-label">🎬 Antes del video</div>
+        <div class="msg-text" id="msg-val-5">Mira lo que cuentan nuestros estudiantes, que empezaron igual que tú 👇</div>
+        <button class="copy-btn" onclick="copyMsg('msg-val-5',this)">📋 Copiar mensaje</button>
+      </div>
+      <div class="note-box" style="margin-top:10px">🎬 <strong>Video de estudiantes (1 min):</strong> <a href="video-estudiantes.mp4" target="_blank" rel="noopener">ábrelo aquí</a>, descárgalo una vez al celular y mándalo después del mensaje de arriba. Una sola vez por persona. También sirve cuando dicen "lo voy a pensar", "está caro" o "me da miedo". El agente lo manda solo en Instagram y Facebook.</div>
+    </div>
+    <div class="step-card" style="border:2px solid #f59e0b">
+      <div class="step-header"><span class="step-num">💎</span><span class="step-title-text">Cuando responde "¿Lo has intentado antes?": responde con valor</span></div>
+      <div class="msg-box" style="margin-top:10px">
+        <div class="msg-label">🌱 Primera vez / desde cero</div>
+        <div class="msg-text" id="msg-val-6">¡Qué bueno! Así aprendes la técnica correcta desde cero, sin malos hábitos que corregir 💙</div>
+        <button class="copy-btn" onclick="copyMsg('msg-val-6',this)">📋 Copiar mensaje</button>
+      </div>
+      <div class="msg-box" style="margin-top:10px">
+        <div class="msg-label">📱 Practicó sola o con videos</div>
+        <div class="msg-text" id="msg-val-7">Con videos nadie te corrige, y por eso uno se estanca o se lastima. Aquí el coach te ve, te sostiene y te corrige en cada intento 💙</div>
+        <button class="copy-btn" onclick="copyMsg('msg-val-7',this)">📋 Copiar mensaje</button>
+      </div>
+      <div class="msg-box" style="margin-top:10px">
+        <div class="msg-label">💃 Tiene base (danza, gimnasia, pole, artes marciales, deporte)</div>
+        <div class="msg-text" id="msg-val-8">¡Tu base te va a ayudar a avanzar más rápido! 🤸</div>
+        <button class="copy-btn" onclick="copyMsg('msg-val-8',this)">📋 Copiar mensaje</button>
+      </div>
+      <div class="msg-box" style="margin-top:10px">
+        <div class="msg-label">⏳ Lo dejó hace tiempo</div>
+        <div class="msg-text" id="msg-val-9">Retomar con guía es clave: primero preparamos el cuerpo para que vuelva seguro 💙</div>
+        <button class="copy-btn" onclick="copyMsg('msg-val-9',this)">📋 Copiar mensaje</button>
+      </div>
+      <div class="note-box" style="margin-top:10px">🏫 <strong>Viene de otra academia:</strong> nunca hables mal de ella. Responde a lo que no le gustó, por ejemplo: "aquí cada coach está con pocos estudiantes y te corrige en persona".</div>
+    </div>
     <div class="step-card">
       <div class="step-header"><span class="step-num">1</span><span class="step-title-text">Apertura: pide precio u horarios</span></div>
       <div class="msg-box" style="margin-top:10px">
         <div class="msg-label">💬 Mensaje a enviar</div>
-        <div class="msg-text" id="msg-gn-1">¡Hola! 😊 Te cuento: los paquetes van desde S/190 al mes, y el más elegido es el de 8 clases por S/330</div>
+        <div class="msg-text" id="msg-gn-1">¡Hola! 😊 Tu paquete incluye 👇
+✅ 1 a 3 coaches por clase: te corrigen antes de que te lastimes o agarres un mal hábito
+✅ Calentamiento y progresiones: nunca haces algo para lo que tu cuerpo no está listo
+✅ Clases multinivel: avanzas a tu ritmo, sin compararte con nadie
+✅ Horarios de 6:30 am a la noche: siempre hay un turno que te calza</div>
         <button class="copy-btn" onclick="copyMsg('msg-gn-1',this)">📋 Copiar mensaje</button>
       </div>      <div class="msg-box" style="margin-top:10px">
         <div class="msg-label">💬 Mensaje a enviar</div>
-        <div class="msg-text" id="msg-gn-2">Y si te inscribes hoy, la matrícula te sale solo S/25 (en vez de S/50) 🎉</div>
+        <div class="msg-text" id="msg-gn-2">Los paquetes van desde S/190 al mes, y el más elegido es el de 8 clases por S/330 (unos S/41 por clase). La matrícula está a S/25 hasta el 15 de diciembre 🎉</div>
         <button class="copy-btn" onclick="copyMsg('msg-gn-2',this)">📋 Copiar mensaje</button>
       </div>      <div class="msg-box" style="margin-top:10px">
         <div class="msg-label">💬 Mensaje a enviar</div>
@@ -1143,17 +1209,17 @@ Cuando quieras retomar, aquí te esperamos con los brazos abiertos 🧡 ¡Mucho 
       <div class="step-header"><span class="step-num">72 h</span><span class="step-title-text">Prueba de que funciona, según su objetivo</span></div>
       <div class="msg-box" style="margin-top:10px">
         <div class="msg-label">🤸 Acrobacias</div>
-        <div class="msg-text" id="msg-gn-26">¡[NOMBRE], la acrobacia se aprende por partes, con el coach a tu lado hasta que te sale! 🤸
+        <div class="msg-text" id="msg-gn-26">[NOMBRE], una de nuestras estudiantes empezó a los 35 sin experiencia y hoy dice que tiene el mejor físico del salón 🤸 Nunca es tarde con buena guía.
 ¿Empiezas esta semana o la próxima?</div>
         <button class="copy-btn" onclick="copyMsg('msg-gn-26',this)">📋 Copiar mensaje</button>
       </div>      <div class="msg-box" style="margin-top:10px">
         <div class="msg-label">🦵 FlexiPower</div>
-        <div class="msg-text" id="msg-gn-27">[NOMBRE], en FlexiPower ganas flexibilidad sin forzar, paso a paso y con el coach corrigiéndote 💙
+        <div class="msg-text" id="msg-gn-27">[NOMBRE], una de nuestras estudiantes dejó de bailar 7 años por lesiones y aquí volvió a entrenar segura, porque primero preparamos el cuerpo 💙
 ¿Empiezas esta semana o la próxima?</div>
         <button class="copy-btn" onclick="copyMsg('msg-gn-27',this)">📋 Copiar mensaje</button>
       </div>      <div class="msg-box" style="margin-top:10px">
         <div class="msg-label">👨‍👧 Teens</div>
-        <div class="msg-text" id="msg-gn-28">En Teens los chicos aprenden paso a paso, siempre con colchonetas y el coach al lado 🤸
+        <div class="msg-text" id="msg-gn-28">En Teens los chicos aprenden paso a paso, siempre con colchonetas y el coach al lado, y ganan confianza en sí mismos 🤸
 ¿Lo empezamos esta semana o la próxima?</div>
         <button class="copy-btn" onclick="copyMsg('msg-gn-28',this)">📋 Copiar mensaje</button>
       </div>
