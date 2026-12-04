@@ -634,7 +634,7 @@ Viernes 4 de diciembre: split frontal (piernas abiertas a los lados)</div>
     <div class="choice-prompt">¿Por qué curso preguntan?</div>
     <div class="choice-grid">
       <button class="btn-choice" onclick="startFlow('verano-kids-papa','s-verano-quien')"><span class="ch-emoji">🧒</span>Acroflex Kids<br><small style="font-size:10px;color:#6b7280">4–6 años · 55 min</small></button>
-      <button class="btn-choice" onclick="startFlow('verano-acrodance-alumno','s-verano-quien')"><span class="ch-emoji">💃</span>Acrodance<br><small style="font-size:10px;color:#6b7280">Desde 9 años · 1h25</small></button>
+      <button class="btn-choice" onclick="startFlow('verano-acrodance-alumno','s-verano-quien')"><span class="ch-emoji">💃</span>Acrodance<br><small style="font-size:10px;color:#6b7280">Desde 7 años · 1h25</small></button>
       <button class="btn-choice" onclick="startFlow('verano-base-atleta-alumno','s-verano-quien')"><span class="ch-emoji">💪</span>Base Atleta<br><small style="font-size:10px;color:#6b7280">Desde 9 años · 55 min</small></button>
       <button class="btn-choice" onclick="startFlow('acroflex-adultos-alumno','s-verano-quien')"><span class="ch-emoji">🤸</span>Jóvenes y Adultos<br><small style="font-size:10px;color:#6b7280">Desde 14 años</small></button>
       <button class="btn-choice" onclick="startFlow('acroflex-teens-alumno','s-verano-quien')"><span class="ch-emoji">🧒</span>Acroflex Teens<br><small style="font-size:10px;color:#6b7280">7–13 años</small></button>
@@ -2508,7 +2508,7 @@ Para orientarte mejor: ¿qué edad tiene quien va a entrenar y qué le gustaría
 • <strong>7–13 años:</strong> → flow acroflex-teens (papa o alumno)
 • <strong>Desde 14, flexibilidad/split:</strong> → FlexiPower (flow flexi-alumno o flexi-papa)
 • <strong>Desde 14, acrobacias:</strong> → Acroflex J&A (flow acroflex-adultos-alumno o papa)
-• <strong>Desde 9, acrobacia + baile:</strong> → Acrodance (flow verano-acrodance-alumno)
+• <strong>Desde 7, acrobacia + baile:</strong> → Acrodance (flow verano-acrodance-alumno). El turno depende de la edad: 7–13 mar/jue 3 pm · 14+ lun/mié 9 pm · viernes 6:30 pm mixto
 • <strong>Desde 9, deporte / preparación física:</strong> → Base Atleta (flow verano-base-atleta-alumno)` },
     ]
   },
@@ -2636,13 +2636,15 @@ Es nuestro nuevo curso de verano: una clase donde combinamos acrobacia y baile. 
 💪 Fuerza y flexibilidad aplicadas al baile
 ✨ Transiciones entre figuras acrobáticas y pasos de danza
 
-Apto desde 9 años, para todos los niveles 💙` },
+Apto desde 7 años, para todos los niveles 💙` },
 
-      { num: 3, title: 'Horarios', type: 'message',
+      { num: 3, title: 'Horarios (según la edad)', type: 'message',
+        note: '👧 Cada turno es para una edad: <strong>martes y jueves 3:00 pm</strong> = de 7 a 13 años · <strong>lunes y miércoles 9:00 pm</strong> = Jóvenes y Adultos (desde 14) · <strong>viernes 6:30 pm</strong> = turno mixto (desde 7 años, peques y adultos juntos). Si no sabes la edad, pregúntala primero y manda solo los turnos que le tocan: borra la línea que no corresponde.',
         msg: `Los horarios de Acrodance para verano son:
 
-📅 Lunes y Miércoles: 9:00 – 10:25 pm
-📅 Viernes: 6:30 – 7:55 pm
+📅 Martes y Jueves: 3:00 – 4:25 pm (de 7 a 13 años)
+📅 Lunes y Miércoles: 9:00 – 10:25 pm (desde 14 años)
+📅 Viernes: 6:30 – 7:55 pm (turno mixto, todas las edades desde 7)
 
 Clases de 1 hora y 25 minutos 🕘` },
 
