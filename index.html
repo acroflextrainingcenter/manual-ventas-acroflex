@@ -306,9 +306,13 @@
         <span class="emoji">⏰</span>
         <div><div>Recordatorio fin de paquete</div><div class="btn-desc">Avisar que el paquete de clases está por vencer</div></div>
       </button>
+      <button class="btn-situation btn-cat-blue" onclick="go('s-enero-2027')">
+        <span class="emoji">🆕</span>
+        <div><div>Reglas nuevas de enero</div><div class="btn-desc">Capacitación: qué cambia desde el 4 de enero y casos para practicar</div></div>
+      </button>
       <button class="btn-situation btn-cat-blue" onclick="go('s-recuperaciones-quien')">
         <span class="emoji">🔄</span>
-        <div><div>Recuperaciones</div><div class="btn-desc">Un alumno faltó o quiere recuperar una clase (se reprograma pagando)</div></div>
+        <div><div>Recuperaciones</div><div class="btn-desc">Un alumno faltó o quiere recuperar una clase</div></div>
       </button>
       <button class="btn-situation btn-cat-blue" onclick="go('s-renovaciones-fecha')">
         <span class="emoji">🔁</span>
@@ -746,6 +750,7 @@ Viernes 4 de diciembre: split frontal (piernas abiertas a los lados)</div>
     <button class="back-btn" onclick="go('s-recuperaciones-quien')">← Atrás</button>
     <div class="section-title">🔄 Recuperación — Papá / Mamá</div>
     <div class="divider"></div>
+    <div data-hasta-enero>
     <div class="note-box"><strong>📌 Regla desde noviembre 2026:</strong> en Acroflex <b>no hay recuperaciones gratis</b>. Lo que sí se puede es <b>reprogramar</b> pagando: S/15 a otro turno regular o S/30 a un turno intensivo, hasta <b>8 horas después</b> de la hora de la clase (si no tiene asistencia marcada). El estudiante lo hace solo en <b>Mi Acroflex</b>, o lo hacemos nosotros. <b>Última clase del paquete:</b> puede pasarla hasta <b>7 días después del vencimiento</b> (una sola vez por paquete). Si pasan las 8 horas, la clase se descuenta.</div>
     <div class="msg-box" style="margin-top:14px">
       <div class="msg-label">💬 Mensaje a enviar</div>
@@ -756,6 +761,42 @@ Les cuento que en Acroflex no manejamos recuperaciones de clases: la clase a la 
 Lo que sí pueden hacer es reprogramar la clase a otro horario con cupo: cuesta S/15 (S/30 si es a un turno intensivo) y se puede hacer hasta 8 horas después de la hora de la clase, desde Mi Acroflex o escribiéndonos. Si era la última clase del paquete, tienen hasta 7 días después del vencimiento para pasarla 😊🧡</div>
       <button class="copy-btn" onclick="copyMsg('msg-rec-papa',this)">📋 Copiar mensaje</button>
     </div>
+    </div>
+    <div data-desde-enero>
+    <div class="note-box"><strong>📌 Reglas desde el lunes 4 de enero de 2027:</strong><br>
+<b>Avisa 12 horas antes o más:</b> cambio gratis. La clase vuelve a su paquete.<br>
+<b>Avisa con menos de 12 horas o falta:</b> puede reprogramar hasta <b>24 horas después</b> de la clase. S/15, o S/30 a un turno intensivo.<br>
+<b>Alumno nuevo:</b> su primera reprogramación es <b>gratis</b>, una sola vez, en cualquier mes. Se ve en su ficha del panel. No sirve para pasar a un intensivo.<br>
+<b>Última clase del paquete:</b> puede pasarla hasta 7 días después del vencimiento, pagando, una vez por paquete.<br>
+<b>Pasaron más de 24 horas:</b> la clase se descuenta.</div>
+    <div class="msg-box" style="margin-top:14px">
+      <div class="msg-label">💬 Faltó o avisó con menos de 12 horas</div>
+      <div class="msg-text" id="msg-rec-papa-tarde">¡Hola! 😊 Gracias por avisarnos 💙
+
+Todavía pueden pasar la clase a otro horario con cupo. Hay plazo hasta 24 horas después de la clase y cuesta S/15 (S/30 si es a un turno intensivo).
+
+¿Qué día les queda bien? 🧡</div>
+      <button class="copy-btn" onclick="copyMsg('msg-rec-papa-tarde',this)">📋 Copiar mensaje</button>
+    </div>
+    <div class="msg-box" style="margin-top:14px">
+      <div class="msg-label">💬 Alumno nuevo: es su primera vez</div>
+      <div class="msg-text" id="msg-rec-papa-gratis">¡Hola! 😊 Gracias por avisarnos 💙
+
+Su primera reprogramación es gratis 🎁 Hay plazo hasta 24 horas después de la clase para pasarla a otro horario con cupo.
+
+¿Qué día les queda bien? 🧡</div>
+      <button class="copy-btn" onclick="copyMsg('msg-rec-papa-gratis',this)">📋 Copiar mensaje</button>
+    </div>
+    <div class="msg-box" style="margin-top:14px">
+      <div class="msg-label">💬 Ya pasaron más de 24 horas</div>
+      <div class="msg-text" id="msg-rec-papa-fuera">¡Hola! 😊 Gracias por escribirnos 💙
+
+El plazo para reprogramar es hasta 24 horas después de la clase, y ya pasó, así que esa clase se descuenta del paquete.
+
+Para la próxima, si nos avisan 12 horas antes, el cambio es gratis 🧡</div>
+      <button class="copy-btn" onclick="copyMsg('msg-rec-papa-fuera',this)">📋 Copiar mensaje</button>
+    </div>
+    </div>
   </div>
 </div>
 
@@ -764,6 +805,7 @@ Lo que sí pueden hacer es reprogramar la clase a otro horario con cupo: cuesta 
     <button class="back-btn" onclick="go('s-recuperaciones-quien')">← Atrás</button>
     <div class="section-title">🔄 Recuperación — Alumno</div>
     <div class="divider"></div>
+    <div data-hasta-enero>
     <div class="note-box"><strong>📌 Regla desde noviembre 2026:</strong> en Acroflex <b>no hay recuperaciones gratis</b>. Lo que sí se puede es <b>reprogramar</b> pagando: S/15 a otro turno regular o S/30 a un turno intensivo, hasta <b>8 horas después</b> de la hora de la clase (si no tiene asistencia marcada). El estudiante lo hace solo en <b>Mi Acroflex</b>, o lo hacemos nosotros. <b>Última clase del paquete:</b> puede pasarla hasta <b>7 días después del vencimiento</b> (una sola vez por paquete). Si pasan las 8 horas, la clase se descuenta.</div>
     <div class="msg-box" style="margin-top:14px">
       <div class="msg-label">💬 Mensaje a enviar</div>
@@ -773,6 +815,42 @@ Te cuento que en Acroflex no manejamos recuperaciones de clases: la clase a la q
 
 Lo que sí puedes hacer es reprogramar tu clase a otro horario con cupo: cuesta S/15 (S/30 si es a un turno intensivo) y lo puedes hacer hasta 8 horas después de la hora de tu clase, desde Mi Acroflex o escribiéndonos. Si era la última clase de tu paquete, tienes hasta 7 días después del vencimiento para pasarla 😊🧡</div>
       <button class="copy-btn" onclick="copyMsg('msg-rec-alumno',this)">📋 Copiar mensaje</button>
+    </div>
+    </div>
+    <div data-desde-enero>
+    <div class="note-box"><strong>📌 Reglas desde el lunes 4 de enero de 2027:</strong><br>
+<b>Avisa 12 horas antes o más:</b> cambio gratis. La clase vuelve a su paquete.<br>
+<b>Avisa con menos de 12 horas o falta:</b> puede reprogramar hasta <b>24 horas después</b> de la clase. S/15, o S/30 a un turno intensivo.<br>
+<b>Alumno nuevo:</b> su primera reprogramación es <b>gratis</b>, una sola vez, en cualquier mes. Se ve en su ficha del panel. No sirve para pasar a un intensivo.<br>
+<b>Última clase del paquete:</b> puede pasarla hasta 7 días después del vencimiento, pagando, una vez por paquete.<br>
+<b>Pasaron más de 24 horas:</b> la clase se descuenta.</div>
+    <div class="msg-box" style="margin-top:14px">
+      <div class="msg-label">💬 Faltó o avisó con menos de 12 horas</div>
+      <div class="msg-text" id="msg-rec-alumno-tarde">¡Hola! 😊 Gracias por avisarnos 💙
+
+Todavía puedes pasar la clase a otro horario con cupo. Hay plazo hasta 24 horas después de la clase y cuesta S/15 (S/30 si es a un turno intensivo).
+
+¿Qué día te queda bien? 🧡</div>
+      <button class="copy-btn" onclick="copyMsg('msg-rec-alumno-tarde',this)">📋 Copiar mensaje</button>
+    </div>
+    <div class="msg-box" style="margin-top:14px">
+      <div class="msg-label">💬 Alumno nuevo: es su primera vez</div>
+      <div class="msg-text" id="msg-rec-alumno-gratis">¡Hola! 😊 Gracias por avisarnos 💙
+
+Tu primera reprogramación es gratis 🎁 Hay plazo hasta 24 horas después de la clase para pasarla a otro horario con cupo.
+
+¿Qué día te queda bien? 🧡</div>
+      <button class="copy-btn" onclick="copyMsg('msg-rec-alumno-gratis',this)">📋 Copiar mensaje</button>
+    </div>
+    <div class="msg-box" style="margin-top:14px">
+      <div class="msg-label">💬 Ya pasaron más de 24 horas</div>
+      <div class="msg-text" id="msg-rec-alumno-fuera">¡Hola! 😊 Gracias por escribirnos 💙
+
+El plazo para reprogramar es hasta 24 horas después de la clase, y ya pasó, así que esa clase se descuenta del paquete.
+
+Para la próxima, si nos avisas 12 horas antes, el cambio es gratis 🧡</div>
+      <button class="copy-btn" onclick="copyMsg('msg-rec-alumno-fuera',this)">📋 Copiar mensaje</button>
+    </div>
     </div>
   </div>
 </div>
@@ -849,6 +927,46 @@ Puedes renovar cuando quieras. Los precios regulares son:
 </div>
 
 <!-- ══════════════════════════════
+     CAPACITACIÓN ENERO 2027
+══════════════════════════════ -->
+<style>
+.cap-t{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.cap-t th,.cap-t td{text-align:left;padding:10px 8px;border-bottom:1px solid #d9deea;vertical-align:top}
+.cap-h{font-weight:800;font-size:18px;margin:26px 0 8px}
+.cap-caso{background:#fff;color:#1b2140;border:1px solid #d9deea;border-radius:12px;padding:12px 14px;margin:8px 0}
+.cap-caso summary{cursor:pointer;font-weight:600}
+.cap-caso p{margin:10px 0 0}
+.cap-l{margin:8px 0 0 20px;padding:0} .cap-l li{margin:7px 0}
+</style>
+<div class="screen" id="s-enero-2027">
+  <div class="content">
+    <button class="back-btn" onclick="go('s-home')">← Volver al inicio</button>
+    <div class="section-title">🆕 Reglas nuevas de enero</div>
+    <div class="divider"></div>
+    <div class="note-box"><strong>Valen para las clases desde el lunes 4 de enero de 2027.</strong> Para las clases de antes siguen las reglas de siempre. ¿Por qué cambiamos? La mitad de los alumnos nuevos no renueva. Queremos que faltar un día no sea motivo para irse.</div>
+    <div class="cap-h">Qué cambia</div>
+    <table class="cap-t">
+      <tr><th></th><th>Antes</th><th>Desde el 4 de enero</th></tr>
+      <tr><td><b>Cambiar gratis</b></td><td>Hasta 2 días antes</td><td><b>Hasta 12 horas antes</b></td></tr>
+      <tr><td><b>Faltó o avisó tarde</b></td><td>Reprograma hasta 8 horas después</td><td><b>Hasta 24 horas después</b></td></tr>
+      <tr><td><b>Costo si avisó tarde</b></td><td>S/15 · S/30 a intensivo</td><td>Igual</td></tr>
+      <tr><td><b>Primera reprogramación</b></td><td>Se pagaba</td><td><b>Gratis una vez</b>, solo alumnos nuevos</td></tr>
+      <tr><td><b>Reservas</b></td><td>De a pocas</td><td><b>Todo el paquete</b> al inscribirse</td></tr>
+      <tr><td><b>Cumpleaños</b></td><td>Saludo</td><td><b>Un acompañante gratis</b> en su mes</td></tr>
+    </table>
+    <div class="cap-h">Al inscribir a alguien</div>
+    <ul class="cap-l"><li>Reserva con el estudiante <b>todas las clases de su paquete</b> de una vez.</li><li>Pregunta: «¿Prefieres el mismo horario cada semana o elegir tus fechas?».</li><li>Dile: «Si un día no puedes, avísanos 12 horas antes y la cambiamos gratis».</li><li>Ayúdale a instalar la app y a <b>activar los avisos</b>: ahí llega el recordatorio del día anterior.</li></ul>
+    <div class="cap-h">Todos los días</div>
+    <ul class="cap-l"><li><b>Profes:</b> pasar lista el mismo día. Si no se marca la falta, nadie sabe a quién escribirle.</li><li><b>Administración:</b> entra a «Hoy» en el panel. En <b>«Faltaron: escríbeles hoy»</b> está quién faltó y cuántas horas le quedan. Toca «Escribir por WhatsApp», envía y marca «Ya le escribí».</li><li><b>Renovaciones:</b> escribe cuando le queden 1 o 2 clases, no cuando ya terminó.</li></ul>
+    <div class="cap-h">Practica: ¿qué le dirías?</div>
+    <p>Piensa tu respuesta y toca el caso para ver la correcta.</p>
+    <details class="cap-caso"><summary>Es martes, 10 a. m. Un estudiante avisa que no podrá venir mañana miércoles a las 7 p. m.</summary><p><b>Gratis.</b> Falta más de 12 horas. La clase vuelve a su paquete y elige otro horario con cupo.</p></details><details class="cap-caso"><summary>Es miércoles, 3 p. m. Un estudiante antiguo avisa que no llega a su clase de hoy a las 7 p. m.</summary><p><b>S/15.</b> Faltan 4 horas. Puede reprogramar hasta el jueves a las 7 p. m.</p></details><details class="cap-caso"><summary>Lo mismo, pero es alumno nuevo y nunca reprogramó.</summary><p><b>Gratis.</b> Es su primera vez. Después de moverle la clase, entra a su ficha y toca «Marcar como usada».</p></details><details class="cap-caso"><summary>Faltó el lunes a las 6 p. m. y escribe el miércoles.</summary><p><b>Ya no se puede.</b> El plazo terminó el martes a las 6 p. m. La clase se descuenta.</p></details><details class="cap-caso"><summary>Es alumno nuevo, faltó y quiere pasar su clase a un intensivo.</summary><p><b>S/30.</b> La primera gratis no cubre intensivos. Si elige un turno regular, sí es gratis.</p></details><details class="cap-caso"><summary>Cumple años en enero, tiene paquete activo y quiere traer a un amigo.</summary><p><b>Sí, gratis.</b> Una vez al año, en su mes. Separa el lugar del acompañante y, cuando vengan, toca «Ya vino con su acompañante» en su ficha.</p></details><details class="cap-caso"><summary>Tiene una clase suelta y quiere cambiarla.</summary><p><b>Consulta con administración antes de responder.</b> Esa regla todavía se está definiendo.</p></details>
+    <div class="cap-h">No cambia</div>
+    <ul class="cap-l"><li>Precios, preventa y descuentos: siguen igual hasta nuevo aviso.</li><li>Tolerancia de 10 minutos.</li><li>No hay devoluciones.</li><li>Si no sabes qué responder, consulta antes de prometer algo.</li></ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
      CAMBIO DE HORARIO
 ══════════════════════════════ -->
 <div class="screen" id="s-horario-quien">
@@ -869,6 +987,7 @@ Puedes renovar cuando quieras. Los precios regulares son:
     <button class="back-btn" onclick="go('s-horario-quien')">← Atrás</button>
     <div class="section-title">🗓️ Cambio de horario — Papá / Mamá</div>
     <div class="divider"></div>
+    <div data-hasta-enero>
     <div class="msg-box">
       <div class="msg-label">💬 Mensaje a enviar</div>
       <div class="msg-text" id="msg-horario-papa">¡Hola! 😊 ¡Claro, con mucho gusto coordinamos el cambio de horario! 💙
@@ -879,6 +998,31 @@ Ten en cuenta que el cambio de horario tiene un costo administrativo de S/15 (S/
       <button class="copy-btn" onclick="copyMsg('msg-horario-papa',this)">📋 Copiar mensaje</button>
     </div>
     <div class="note-box"><strong>📌 Reglas:</strong> S/15 a otro turno regular · S/30 a un turno intensivo · solo turnos con cupo · hasta 8 horas después de la hora de la clase (si no tiene asistencia marcada). El estudiante también puede hacerlo solo en <b>Mi Acroflex</b> y pagar con tarjeta. <b>Última clase del paquete:</b> hasta 7 días después del vencimiento, una sola vez por paquete.</div>
+    </div>
+    <div data-desde-enero>
+    <div class="msg-box" style="margin-top:14px">
+      <div class="msg-label">💬 Avisa 12 horas antes o más</div>
+      <div class="msg-text" id="msg-hor-papa-gratis">¡Hola! 😊 ¡Claro! Como nos avisan con tiempo, el cambio es gratis 💙
+
+¿Qué días y horas les quedan mejor? Con eso te digo qué turnos tienen cupo 🧡</div>
+      <button class="copy-btn" onclick="copyMsg('msg-hor-papa-gratis',this)">📋 Copiar mensaje</button>
+    </div>
+    <div class="msg-box" style="margin-top:14px">
+      <div class="msg-label">💬 Avisa con menos de 12 horas</div>
+      <div class="msg-text" id="msg-hor-papa-tarde">¡Hola! 😊 ¡Claro, coordinamos el cambio! 💙
+
+Como falta menos de 12 horas para la clase, cambiarla cuesta S/15 (S/30 si es a un turno intensivo).
+
+¿Qué días y horas les quedan mejor? 🧡</div>
+      <button class="copy-btn" onclick="copyMsg('msg-hor-papa-tarde',this)">📋 Copiar mensaje</button>
+    </div>
+    <div class="note-box"><strong>📌 Reglas desde el lunes 4 de enero de 2027:</strong><br>
+<b>Avisa 12 horas antes o más:</b> cambio gratis. La clase vuelve a su paquete.<br>
+<b>Avisa con menos de 12 horas o falta:</b> puede reprogramar hasta <b>24 horas después</b> de la clase. S/15, o S/30 a un turno intensivo.<br>
+<b>Alumno nuevo:</b> su primera reprogramación es <b>gratis</b>, una sola vez, en cualquier mes. Se ve en su ficha del panel. No sirve para pasar a un intensivo.<br>
+<b>Última clase del paquete:</b> puede pasarla hasta 7 días después del vencimiento, pagando, una vez por paquete.<br>
+<b>Pasaron más de 24 horas:</b> la clase se descuenta.<br><b>Ojo:</b> si es alumno nuevo y no usó su primera reprogramación gratis, no le cobres.</div>
+    </div>
     <div class="step-card" style="margin-top:14px">
       <div class="step-header"><span class="step-num">+</span><span class="step-title-text">Enviar horarios del curso</span></div>
       <div class="section-subtitle" style="margin-top:10px;margin-bottom:10px">¿Cuál es su curso?</div>
@@ -892,6 +1036,7 @@ Ten en cuenta que el cambio de horario tiene un costo administrativo de S/15 (S/
     <button class="back-btn" onclick="go('s-horario-quien')">← Atrás</button>
     <div class="section-title">🗓️ Cambio de horario — Alumno</div>
     <div class="divider"></div>
+    <div data-hasta-enero>
     <div class="msg-box">
       <div class="msg-label">💬 Mensaje a enviar</div>
       <div class="msg-text" id="msg-horario-alumno">¡Hola! 😊 ¡Claro, coordinamos el cambio sin problema! 💙
@@ -902,6 +1047,31 @@ Dime qué días y horarios te quedan mejor y te cuento qué tenemos disponible �
       <button class="copy-btn" onclick="copyMsg('msg-horario-alumno',this)">📋 Copiar mensaje</button>
     </div>
     <div class="note-box"><strong>📌 Reglas:</strong> S/15 a otro turno regular · S/30 a un turno intensivo · solo turnos con cupo · hasta 8 horas después de la hora de la clase (si no tiene asistencia marcada). El estudiante también puede hacerlo solo en <b>Mi Acroflex</b> y pagar con tarjeta. <b>Última clase del paquete:</b> hasta 7 días después del vencimiento, una sola vez por paquete.</div>
+    </div>
+    <div data-desde-enero>
+    <div class="msg-box" style="margin-top:14px">
+      <div class="msg-label">💬 Avisa 12 horas antes o más</div>
+      <div class="msg-text" id="msg-hor-alumno-gratis">¡Hola! 😊 ¡Claro! Como nos avisas con tiempo, el cambio es gratis 💙
+
+¿Qué días y horas te quedan mejor? Con eso te digo qué turnos tienen cupo 🧡</div>
+      <button class="copy-btn" onclick="copyMsg('msg-hor-alumno-gratis',this)">📋 Copiar mensaje</button>
+    </div>
+    <div class="msg-box" style="margin-top:14px">
+      <div class="msg-label">💬 Avisa con menos de 12 horas</div>
+      <div class="msg-text" id="msg-hor-alumno-tarde">¡Hola! 😊 ¡Claro, coordinamos el cambio! 💙
+
+Como falta menos de 12 horas para la clase, cambiarla cuesta S/15 (S/30 si es a un turno intensivo).
+
+¿Qué días y horas te quedan mejor? 🧡</div>
+      <button class="copy-btn" onclick="copyMsg('msg-hor-alumno-tarde',this)">📋 Copiar mensaje</button>
+    </div>
+    <div class="note-box"><strong>📌 Reglas desde el lunes 4 de enero de 2027:</strong><br>
+<b>Avisa 12 horas antes o más:</b> cambio gratis. La clase vuelve a su paquete.<br>
+<b>Avisa con menos de 12 horas o falta:</b> puede reprogramar hasta <b>24 horas después</b> de la clase. S/15, o S/30 a un turno intensivo.<br>
+<b>Alumno nuevo:</b> su primera reprogramación es <b>gratis</b>, una sola vez, en cualquier mes. Se ve en su ficha del panel. No sirve para pasar a un intensivo.<br>
+<b>Última clase del paquete:</b> puede pasarla hasta 7 días después del vencimiento, pagando, una vez por paquete.<br>
+<b>Pasaron más de 24 horas:</b> la clase se descuenta.<br><b>Ojo:</b> si es alumno nuevo y no usó su primera reprogramación gratis, no le cobres.</div>
+    </div>
     <div class="step-card" style="margin-top:14px">
       <div class="step-header"><span class="step-num">+</span><span class="step-title-text">Enviar horarios del curso</span></div>
       <div class="section-subtitle" style="margin-top:10px;margin-bottom:10px">¿Cuál es su curso?</div>
@@ -3040,6 +3210,12 @@ function copyMsgRaw(id, btn) {
     setTimeout(() => { btn.textContent = '📋 Copiar plantilla'; btn.classList.remove('copied'); }, 2500);
   });
 }
+/* Las reglas nuevas aparecen solas el 4 de enero de 2027 (hora de Lima) */
+(function () {
+  const nuevas = Date.now() >= Date.parse('2027-01-04T00:00:00-05:00');
+  document.querySelectorAll('[data-desde-enero]').forEach(e => { e.style.display = nuevas ? '' : 'none'; });
+  document.querySelectorAll('[data-hasta-enero]').forEach(e => { e.style.display = nuevas ? 'none' : ''; });
+})();
 </script>
 </body>
 </html>
