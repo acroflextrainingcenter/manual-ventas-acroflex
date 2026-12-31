@@ -512,7 +512,7 @@
 🤸 [CURSO]
 🗓️ [DÍAS], [HORA]
 📦 Paquete de [N] clases: S/[PRECIO]
-🎓 Matrícula: S/[50 · 0 en Acrodance, Base Atleta o pack en preventa]
+🎓 Matrícula: S/[50 · 0 en Acrodance o Base Atleta hasta el 31 de enero, o pack en preventa]
 💰 Total: S/[TOTAL]</div>
         <button class="copy-btn" onclick="copyMsg('msg-gn-15',this)">📋 Copiar mensaje</button>
       </div>      <div class="msg-box" style="margin-top:10px">
@@ -619,7 +619,7 @@ Apenas nos mandes el comprobante, tu cupo queda confirmado 📲</div>
     <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#78350f">
       📅 <strong>Inicio: lunes 4 de enero 2027</strong><br>
       <span class="pre-esp">🔥 <strong>Preventa especial en packs hasta el domingo 3 de enero, 11:59 pm</strong></span><span class="post-esp" hidden>Los packs de 2 y 3 meses ya están a precio regular.</span><br>
-      🎓 Matrícula S/50 (una sola vez) · S/0 en Acrodance y Base Atleta
+      🎓 Matrícula S/50 (una sola vez)<span class="mat0"> · S/0 en Acrodance y Base Atleta hasta el domingo 31 de enero</span>
     </div>
     <div class="choice-prompt">¿Por qué curso preguntan?</div>
     <div class="choice-grid">
@@ -1630,7 +1630,7 @@ Te mando también las mensualidades 👇</div>
     <div class="info-card">
       <div class="info-card-title">🎓 Matrícula única</div>
       <p><span class="highlight">S/50</span> — Se paga una sola vez en la vida.</p>
-      <p><strong>S/0</strong> en Acrodance y Base Atleta<span class="pre-esp">, y en los packs de 2 y 3 meses de cualquier curso hasta el domingo 3 de enero</span>. Ya no existe la matrícula a S/25.</p>
+      <p class="mat0"><strong>S/0</strong> en Acrodance y Base Atleta hasta el domingo 31 de enero<span class="pre-esp">, y en los packs de 2 y 3 meses de cualquier curso hasta el domingo 3 de enero</span>. Ya no existe la matrícula a S/25.</p>
     </div>
     <div class="msg-box" style="margin-top:16px">
       <div class="msg-label">💬 Mensaje a enviar</div>
@@ -2045,6 +2045,8 @@ function showToast() {
 }
 
 // ─── DATOS DE FLUJOS ──────────────────────────
+// Acrodance y Base Atleta: matrícula S/0 hasta el 31 de enero de 2027 (Camila, 31-dic-2026)
+const MAT0 = Date.now() <= Date.parse("2027-01-31T23:59:59-05:00");
 const FLOWS = {
 
   // ══ ACROFLEX ADULTOS — ALUMNO ══
@@ -2741,7 +2743,7 @@ Clases de 1 hora y 25 minutos 🕘` },
 • 8 clases — 2 veces/semana: S/330
 • 12 clases — 3 veces/semana: S/470
 
-🎉 Matrícula: S/0 por ser curso nuevo.
+${MAT0 ? "🎉 Matrícula: S/0 si te inscribes hasta el domingo 31 de enero." : "📌 Matrícula: S/50 — pago único al inscribirse (solo alumnos nuevos)."}
 🎫 Clase suelta: S/55 (sin matrícula, desde enero).` },
 
       { num: 6, title: 'Cerrar con pregunta de horario', type: 'message',
@@ -2753,7 +2755,7 @@ Clases de 1 hora y 25 minutos 🕘` },
             msg: `¡No! 😊 Acrodance es para todos los niveles — no necesitas saber bailar ni tener experiencia en acrobacia 💙 Los coaches te guían desde cero y adaptan cada ejercicio a tu nivel. Lo único que necesitas es ganas 🧡` },
           { label: '💸 "Está un poco caro"',
             msg: `Gracias por comentarme eso 😊 Para poder orientarte mejor — ¿por qué te parece elevado? ¿Es el momento o el monto en sí? 🧡`,
-            internal: `🔍 Espera su respuesta. Si dice "el monto": son clases con coaches que corrigen en vivo, acrobacia + baile en una sola sesión. Si dice "el momento": recuerda que en este curso la matrícula es S/0.` },
+            internal: `🔍 Espera su respuesta. Si dice "el monto": son clases con coaches que corrigen en vivo, acrobacia + baile en una sola sesión. Si dice "el momento": ${MAT0 ? "recuerda que en este curso la matrícula es S/0 hasta el 31 de enero" : "ofrece empezar con 4 clases"}.` },
           { label: '🤔 "Lo voy a pensar"',
             msg: `¡Claro! 😊 Solo te cuento que los cupos son limitados y este curso es completamente nuevo — así que se llena rápido 💙 Si tienes alguna duda que te ayude a decidirte, con gusto la resuelvo ahora 🧡` },
         ]
@@ -2767,7 +2769,7 @@ Clases de 1 hora y 25 minutos 🕘` },
 • Curso: Acrodance — Verano 2027
 • Horario: [HORARIO ELEGIDO]
 • Paquete: [4 / 8 / 12 clases] — S/[PRECIO]
-• Matrícula: S/0
+• Matrícula: S/${MAT0 ? 0 : 50}
 `,
         msg2: `💵 Métodos de pago — a nombre de Milagritos Robles
 
@@ -2828,7 +2830,7 @@ Clases de 55 minutos 🕗` },
 • 8 clases — 2 veces/semana: S/290
 • 12 clases — 3 veces/semana: S/420
 
-🎉 Matrícula: S/0 por ser curso nuevo.
+${MAT0 ? "🎉 Matrícula: S/0 si te inscribes hasta el domingo 31 de enero." : "📌 Matrícula: S/50 — pago único al inscribirse (solo alumnos nuevos)."}
 🎫 Clase suelta: S/45 (sin matrícula, desde enero).` },
 
       { num: 6, title: 'Cerrar con pregunta de horario', type: 'message',
@@ -2840,7 +2842,7 @@ Clases de 55 minutos 🕗` },
             msg: `¡Sí! 😊 Base Atleta está pensado para cualquier deportista que quiera mejorar su base física 💪 Fuerza, explosividad y movilidad son la base de cualquier disciplina — taekwondo, danza, pole, running, gimnasia, natación, fútbol. Los coaches adaptan los ejercicios a tu perfil y tu deporte 🧡` },
           { label: '💸 "Está un poco caro"',
             msg: `Gracias por comentarme eso 😊 Para poder orientarte mejor — ¿por qué te parece elevado? ¿Es el momento o el monto en sí? 🧡`,
-            internal: `🔍 Espera su respuesta. Si dice "el monto": son clases con coaches que corrigen en persona, enfocadas en tu progreso como deportista. Si dice "el momento": recuerda que en este curso la matrícula es S/0.` },
+            internal: `🔍 Espera su respuesta. Si dice "el monto": son clases con coaches que corrigen en persona, enfocadas en tu progreso como deportista. Si dice "el momento": ${MAT0 ? "recuerda que en este curso la matrícula es S/0 hasta el 31 de enero" : "ofrece empezar con 4 clases"}.` },
           { label: '🤔 "Lo voy a pensar"',
             msg: `¡Claro! 😊 Solo te cuento que los cupos son limitados y este curso es completamente nuevo para verano 🔥 Si tienes alguna duda, con gusto la resuelvo ahora 🧡` },
         ]
@@ -2854,7 +2856,7 @@ Clases de 55 minutos 🕗` },
 • Curso: Base Atleta — Verano 2027
 • Horario: [HORARIO ELEGIDO]
 • Paquete: [4 / 8 / 12 clases] — S/[PRECIO]
-• Matrícula: S/0
+• Matrícula: S/${MAT0 ? 0 : 50}
 `,
         msg2: `💵 Métodos de pago — a nombre de Milagritos Robles
 
@@ -3123,6 +3125,7 @@ function copyMsgRaw(id, btn) {
 })();
 </script>
 <script>
+if (!MAT0) document.querySelectorAll(".mat0").forEach((el) => el.remove());
 // Preventa especial: se quita sola al terminar el 3 de enero de 2027
 if (Date.now() > Date.parse("2027-01-03T23:59:59-05:00")) {
   document.querySelectorAll(".pre-esp").forEach((el) => el.remove());
