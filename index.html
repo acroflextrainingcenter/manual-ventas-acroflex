@@ -863,10 +863,11 @@ Para la próxima, si nos avisas 12 horas antes, el cambio es gratis 🧡</div>
     <button class="back-btn" onclick="go('s-home')">← Volver al inicio</button>
     <div class="section-title">🔁 Renovaciones</div>
     <div class="divider"></div>
-    <div class="section-subtitle">¿Estamos entre el 15 y 20 del mes?</div>
+    <div class="note-box pre-pausa" hidden><strong>⏸️ Enero y febrero: no hay preventa del 15 al 20.</strong> Se renueva a precio regular. Vuelve en marzo.</div>
+    <div class="section-subtitle pre-mes">¿Estamos entre el 15 y 20 del mes?</div>
     <div class="btn-choice-grid">
-      <button class="btn-choice orange" onclick="go('s-ren-preventa')"><span class="ch-emoji">🎉</span>Sí, es preventa<br>(15–20 del mes)</button>
-      <button class="btn-choice" onclick="go('s-ren-regular')"><span class="ch-emoji">📅</span>No, precio<br>regular</button>
+      <button class="btn-choice orange pre-mes" onclick="go('s-ren-preventa')"><span class="ch-emoji">🎉</span>Sí, es preventa<br>(15–20 del mes)</button>
+      <button class="btn-choice" onclick="go('s-ren-regular')"><span class="ch-emoji">📅</span><span class="pre-mes">No, </span>precio<br>regular</button>
     </div>
   </div>
 </div>
@@ -916,11 +917,11 @@ Puedes renovar cuando quieras. Los precios regulares son:
 • 4 clases → S/170  |  8 clases → S/290  |  12 clases → S/420
 • 4 intensivas → S/250
 
-💡 Del 15 al 20 de cada mes hay preventa:
+<span class="pre-mes">💡 Del 15 al 20 de cada mes hay preventa:
 • Pack 4 clases → S/10 de descuento
 • Pack 8 o más → S/20 de descuento 😊
 
-¿Con qué paquete renovamos? 🧡</div>
+</span>¿Con qué paquete renovamos? 🧡</div>
       <button class="copy-btn" onclick="copyMsg('msg-ren-regular',this)">📋 Copiar mensaje</button>
     </div>
   </div>
@@ -1601,7 +1602,7 @@ Y si te inscribes hoy, pagas solo el 50% de la matrícula: S/25 en vez de S/50 �
     <div class="info-card">
       <div class="info-card-title">📦 Paquetes (vigencia 1 mes)</div>
       <table class="price-table">
-        <tr><th>Paquete</th><th>Precio</th><th>Preventa 15-20</th></tr>
+        <tr><th>Paquete</th><th>Precio</th><th class="pre-col">Preventa 15-20</th></tr>
         <tr><td>4 clases (1h25min)</td><td class="price-tag">S/190</td><td class="price-tag">S/180</td></tr>
         <tr><td>8 clases ⭐</td><td class="price-tag">S/330</td><td class="price-tag">S/310</td></tr>
         <tr><td>12 clases 🚀</td><td class="price-tag">S/470</td><td class="price-tag">S/450</td></tr>
@@ -1628,10 +1629,10 @@ Y si te inscribes hoy, pagas solo el 50% de la matrícula: S/25 en vez de S/50 �
 • 12 clases → S/470 🚀 (más avance)
 • 4 clases intensivas (2hrs) → S/260
 
-💡 Del 15 al 20 de cada mes hay preventa:
+<span class="pre-mes">💡 Del 15 al 20 de cada mes hay preventa:
 • Pack 4 clases → S/10 de descuento
 • Pack 8 o más → S/20 de descuento
-🎓 Matrícula única: S/50 (se paga una sola vez en la vida).
+</span>🎓 Matrícula única: S/50 (se paga una sola vez en la vida).
 🎉 Si te inscribes hoy, pagas solo el 50% de la matrícula: S/25.
 
 ¿Tienes alguna pregunta o quieres conocer los horarios disponibles? 😊</div>
@@ -1648,7 +1649,7 @@ Y si te inscribes hoy, pagas solo el 50% de la matrícula: S/25 en vez de S/50 �
     <div class="info-card">
       <div class="info-card-title">📦 Paquetes (vigencia 1 mes)</div>
       <table class="price-table">
-        <tr><th>Paquete</th><th>Precio</th><th>Preventa 15-20</th></tr>
+        <tr><th>Paquete</th><th>Precio</th><th class="pre-col">Preventa 15-20</th></tr>
         <tr><td>4 clases (55min)</td><td class="price-tag">S/170</td><td class="price-tag">S/160</td></tr>
         <tr><td>8 clases ⭐</td><td class="price-tag">S/290</td><td class="price-tag">S/270</td></tr>
         <tr><td>12 clases 🚀</td><td class="price-tag">S/420</td><td class="price-tag">S/400</td></tr>
@@ -1673,10 +1674,10 @@ Y si te inscribes hoy, pagas solo el 50% de la matrícula: S/25 en vez de S/50 �
 • 12 clases → S/420 🚀 (más avance)
 • 4 clases intensivas (1h25min) → S/250
 
-💡 Del 15 al 20 de cada mes hay preventa:
+<span class="pre-mes">💡 Del 15 al 20 de cada mes hay preventa:
 • Pack 4 clases → S/10 de descuento
 • Pack 8 o más → S/20 de descuento
-🎓 Matrícula única: S/50 (una sola vez en la vida).
+</span>🎓 Matrícula única: S/50 (una sola vez en la vida).
 🎉 Si te inscribes hoy, pagas solo el 50% de la matrícula: S/25.
 
 ¿Quieres saber los horarios disponibles? 😊</div>
@@ -3216,6 +3217,17 @@ function copyMsgRaw(id, btn) {
   document.querySelectorAll('[data-desde-enero]').forEach(e => { e.style.display = nuevas ? '' : 'none'; });
   document.querySelectorAll('[data-hasta-enero]').forEach(e => { e.style.display = nuevas ? 'none' : ''; });
 })();
+</script>
+<script>
+// Sin preventa del 15 al 20 en enero y febrero de 2027 (Camila, 31-dic-2026). Desde el 1 de marzo vuelve sola.
+if (Date.now() < Date.parse("2027-03-01T00:00:00-05:00")) {
+  document.querySelectorAll("th.pre-col").forEach((th) => {
+    const i = th.cellIndex;
+    th.closest("table").querySelectorAll("tr").forEach((tr) => tr.cells[i] && tr.cells[i].remove());
+  });
+  document.querySelectorAll(".pre-mes").forEach((el) => el.remove());
+  document.querySelectorAll(".pre-pausa").forEach((el) => { el.hidden = false; });
+}
 </script>
 </body>
 </html>
