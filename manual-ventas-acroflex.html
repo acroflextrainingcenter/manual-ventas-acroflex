@@ -300,7 +300,7 @@
       </button>
       <button class="btn-situation btn-cat-blue" onclick="go('s-confirmacion-renovacion')">
         <span class="emoji">✅</span>
-        <div><div>Confirmación — Alumno antiguo</div><div class="btn-desc">Confirmar turno + reglamento y declaración del mes</div></div>
+        <div><div>Confirmación — Alumno antiguo</div><div class="btn-desc">Confirmar su turno después del pago</div></div>
       </button>
       <button class="btn-situation btn-cat-blue" onclick="go('s-recordatorio-quien')">
         <span class="emoji">⏰</span>
@@ -1703,90 +1703,49 @@ Te mando también las mensualidades 👇</div>
     <div class="divider"></div>
     <div class="section-subtitle">Envía estos mensajes en orden, después de confirmar el pago.</div>
 
-    <!-- PASO 1: DATOS -->
+    <!-- PASO 1: FORMULARIO (datos, reglamento y declaración jurada) -->
     <div class="step-card">
       <div class="step-header">
         <span class="step-num">1</span>
-        <span class="step-title-text">Solicitar datos del alumno</span>
+        <span class="step-title-text">Enviar el formulario de inscripción</span>
+      </div>
+      <div class="step-internal">⚠️ Un solo formulario: datos, reglamento y declaración jurada. Obligatorio antes de su primera clase.</div>
+      <div class="msg-box" style="margin-top:12px">
+        <div class="msg-label">💬 Jóvenes y Adultos o FlexiPower</div>
+        <div class="msg-text" id="msg-conf-form-adultos">✨ ¡Gracias por inscribirte en Acroflex! Completa tu inscripción aquí: tus datos, el reglamento y la declaración jurada.
+
+👉 https://acroflex-reservas.vercel.app/inscripcion/adultos
+
+Es necesario completarlo antes de la primera clase 💙🧡</div>
+        <button class="copy-btn" onclick="copyMsg('msg-conf-form-adultos',this)">📋 Copiar mensaje</button>
       </div>
       <div class="msg-box" style="margin-top:12px">
-        <div class="msg-label">💬 Mensaje a enviar</div>
-        <div class="msg-text" id="msg-conf-datos">✨ ¡Gracias por inscribirte en Acroflex! Para completar tu registro, por favor envíanos la siguiente información:
+        <div class="msg-label">💬 Teens (lo llena mamá, papá o tutor)</div>
+        <div class="msg-text" id="msg-conf-form-teens">✨ ¡Gracias por la inscripción en Acroflex! Como mamá, papá o tutor, completa aquí los datos, el reglamento y la declaración jurada.
 
-🔹 Nombre completo del alumno(a):
-🔹 Edad:
-🔹 Fecha de nacimiento:
-🔹 DNI del alumno(a) (o DNI del apoderado si es menor de edad):
-🔹 Nombre completo del apoderado (en caso sea menor de edad)
-🔹 Correo electrónico (de preferencia Gmail):
+👉 https://acroflex-reservas.vercel.app/inscripcion/teens
 
-Con estos datos podremos dejar todo listo para tu ingreso 💙🧡</div>
-        <button class="copy-btn" onclick="copyMsg('msg-conf-datos',this)">📋 Copiar mensaje</button>
+Es necesario completarlo antes de la primera clase 💙🧡</div>
+        <button class="copy-btn" onclick="copyMsg('msg-conf-form-teens',this)">📋 Copiar mensaje</button>
+      </div>
+      <div class="msg-box" style="margin-top:12px">
+        <div class="msg-label">💬 Clases 1:1</div>
+        <div class="msg-text" id="msg-conf-form-clases-1a1">✨ ¡Gracias por elegir tus clases 1:1 en Acroflex! Completa aquí los datos, el reglamento y la declaración jurada.
+
+👉 https://acroflex-reservas.vercel.app/inscripcion/clases-1a1
+
+Es necesario completarlo antes de la primera clase 💙🧡</div>
+        <button class="copy-btn" onclick="copyMsg('msg-conf-form-clases-1a1',this)">📋 Copiar mensaje</button>
       </div>
     </div>
 
-    <!-- PASO 2: REGLAMENTO -->
+    <!-- PASO 2: BIENVENIDA FINAL -->
     <div class="step-card">
       <div class="step-header">
         <span class="step-num">2</span>
-        <span class="step-title-text">Enviar Reglamento</span>
-      </div>
-      <div class="step-internal">⚠️ Es obligatorio que lo llenen antes de su primera clase.</div>
-      <div class="msg-box" style="margin-top:10px">
-        <div class="msg-label">💬 Mensaje a enviar</div>
-        <div class="msg-text" id="msg-conf-reglamento">📋 Para completar tu registro, es obligatorio que leas y llenes nuestro Reglamento Institucional:
-
-👉 https://forms.gle/FyXzbU8mCEWHcp5X8
-
-Es un paso indispensable para poder ingresar al gimnasio 💙</div>
-        <button class="copy-btn" onclick="copyMsg('msg-conf-reglamento',this)">📋 Copiar mensaje</button>
-      </div>
-    </div>
-
-    <!-- PASO 3: DECLARACIÓN -->
-    <div class="step-card">
-      <div class="step-header">
-        <span class="step-num">3</span>
-        <span class="step-title-text">Enviar Declaración Jurada</span>
-      </div>
-      <div class="section-subtitle" style="margin-top:10px;margin-bottom:12px">¿Es adulto o es un menor de edad?</div>
-      <button class="obj-btn" id="obtn-dec-adulto" onclick="toggleDecl('adulto')">
-        <span>🧑</span> Es adulto (desde 18 años)
-      </button>
-      <div class="obj-msg-box" id="obox-dec-adulto">
-        <div class="msg-box">
-          <div class="msg-label">💬 Mensaje a enviar</div>
-          <div class="msg-text" id="msg-dec-adulto">📝 También necesitamos que llenes tu Declaración Jurada de aptitud física:
-
-👉 https://forms.gle/zj9qvShreBGvXKxk8
-
-¡Ya casi todo listo para tu ingreso! 💙🧡</div>
-          <button class="copy-btn" onclick="copyMsg('msg-dec-adulto',this)">📋 Copiar mensaje</button>
-        </div>
-      </div>
-      <button class="obj-btn" id="obtn-dec-padre" onclick="toggleDecl('padre')">
-        <span>👨‍👩‍👧</span> Es menor de edad (papá o mamá llena el formulario)
-      </button>
-      <div class="obj-msg-box" id="obox-dec-padre">
-        <div class="msg-box">
-          <div class="msg-label">💬 Mensaje a enviar</div>
-          <div class="msg-text" id="msg-dec-padre">📝 También necesitamos que como apoderado llenes la Declaración Jurada de aptitud física de tu hijo/a:
-
-👉 https://forms.gle/Emej1fXXFLLA2qeeA
-
-¡Ya casi todo listo para el ingreso! 💙🧡</div>
-          <button class="copy-btn" onclick="copyMsg('msg-dec-padre',this)">📋 Copiar mensaje</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- PASO 4: BIENVENIDA FINAL -->
-    <div class="step-card">
-      <div class="step-header">
-        <span class="step-num">4</span>
         <span class="step-title-text">Mensaje de bienvenida final</span>
       </div>
-      <div class="step-internal">✏️ Completa los datos entre [ ] antes de enviar. Envíalo una vez que ya llenaron el reglamento y la declaración.</div>
+      <div class="step-internal">✏️ Completa los datos entre [ ] antes de enviar. Envíalo cuando ya completaron el formulario.</div>
       <div class="msg-box" style="margin-top:10px">
         <div class="msg-label">✏️ Plantilla — completa los [ ] antes de enviar</div>
         <div class="msg-text" id="msg-conf-bienvenida">🎉 ¡Inscripción Confirmada, <span class="template-fill">[NOMBRE]</span>!
@@ -1827,7 +1786,7 @@ Av. Húsares de Junín 374, Jesús María
     <button class="back-btn" onclick="go('s-home')">← Volver al inicio</button>
     <div class="section-title">🔁 Confirmación — Renovación</div>
     <div class="divider"></div>
-    <div class="section-subtitle">Envía estos mensajes en orden después de confirmar el pago de renovación.</div>
+    <div class="section-subtitle">Envía este mensaje después de confirmar el pago de renovación.</div>
 
     <div class="step-card">
       <div class="step-header">
@@ -1847,59 +1806,6 @@ Av. Húsares de Junín 374, Jesús María
 
 ¡Nos vemos en clases! 💪🧡</div>
         <button class="copy-btn" onclick="copyMsgRaw('msg-ren-turno',this)">📋 Copiar mensaje</button>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-header">
-        <span class="step-num">2</span>
-        <span class="step-title-text">Enviar Reglamento</span>
-      </div>
-      <div class="step-internal">⚠️ Se llena cada mes, sin excepción.</div>
-      <div class="msg-box" style="margin-top:10px">
-        <div class="msg-label">💬 Mensaje a enviar</div>
-        <div class="msg-text" id="msg-ren-reglamento">📋 Como cada mes, te pedimos que llenes nuevamente nuestro Reglamento Institucional:
-
-👉 https://forms.gle/FyXzbU8mCEWHcp5X8
-
-¡Gracias por mantener todo en orden! 💙</div>
-        <button class="copy-btn" onclick="copyMsg('msg-ren-reglamento',this)">📋 Copiar mensaje</button>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-header">
-        <span class="step-num">3</span>
-        <span class="step-title-text">Enviar Declaración Jurada</span>
-      </div>
-      <div class="section-subtitle" style="margin-top:10px;margin-bottom:12px">¿Es adulto o es un menor de edad?</div>
-      <button class="obj-btn" id="obtn-rdec-adulto" onclick="toggleDeclR('adulto')">
-        <span>🧑</span> Es adulto (desde 18 años)
-      </button>
-      <div class="obj-msg-box" id="obox-rdec-adulto">
-        <div class="msg-box">
-          <div class="msg-label">💬 Mensaje a enviar</div>
-          <div class="msg-text" id="msg-rdec-adulto">📝 También necesitamos que llenes nuevamente tu Declaración Jurada de aptitud física este mes:
-
-👉 https://forms.gle/zj9qvShreBGvXKxk8
-
-¡Listo, ya tienes todo al día! 💙🧡</div>
-          <button class="copy-btn" onclick="copyMsg('msg-rdec-adulto',this)">📋 Copiar mensaje</button>
-        </div>
-      </div>
-      <button class="obj-btn" id="obtn-rdec-padre" onclick="toggleDeclR('padre')">
-        <span>👨‍👩‍👧</span> Es menor de edad (papá o mamá llena el formulario)
-      </button>
-      <div class="obj-msg-box" id="obox-rdec-padre">
-        <div class="msg-box">
-          <div class="msg-label">💬 Mensaje a enviar</div>
-          <div class="msg-text" id="msg-rdec-padre">📝 También necesitamos que como apoderado llenes nuevamente la Declaración Jurada de aptitud física de tu hijo/a este mes:
-
-👉 https://forms.gle/Emej1fXXFLLA2qeeA
-
-¡Listo, ya tienen todo al día! 💙🧡</div>
-          <button class="copy-btn" onclick="copyMsg('msg-rdec-padre',this)">📋 Copiar mensaje</button>
-        </div>
       </div>
     </div>
 
